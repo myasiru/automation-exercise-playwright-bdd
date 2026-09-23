@@ -1,0 +1,44 @@
+{
+  "products": [
+    {
+      "keyword": "Top",
+      "expectedMinCount": 1
+    },
+    {
+      "keyword": "Dress",
+      "expectedMinCount": 1
+    },
+    {
+      "keyword": "Tshirt",
+      "expectedMinCount": 1
+    },
+    {
+      "keyword": "Jeans",
+      "expectedMinCount": 1
+    }
+  ],
+  "categories": {
+    "women": {
+      "name": "Women",
+      "subcategories": ["Dress", "Tops", "Saree"]
+    },
+    "men": {
+      "name": "Men",
+      "subcategories": ["Tshirts", "Jeans"]
+    },
+    "kids": {
+      "name": "Kids",
+      "subcategories": ["Dress", "Tops & Shirts"]
+    }
+  },
+  "brands": [
+    "Polo",
+    "H&M",
+    "Madame",
+    "Mast & Harbour",
+    "Babyhug",
+    "Allen Solly Junior",
+    "Kookie Kids",
+    "Biba"
+  ]
+}

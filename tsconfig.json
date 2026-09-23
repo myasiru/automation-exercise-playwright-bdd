@@ -1,0 +1,28 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "CommonJS",
+    "moduleResolution": "node",
+    "lib": ["ES2020", "DOM"],
+    "strict": true,
+    "noImplicitAny": false,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "baseUrl": ".",
+    "paths": {
+      "*": ["*"]
+    }
+  },
+  "include": [
+    "pages/**/*.ts",
+    "steps/**/*.ts",
+    "hooks/**/*.ts",
+    "utilities/**/*.ts",
+    "test_data/**/*.ts",
+    "globalPagesSetup.ts"
+  ],
+  "exclude": ["node_modules", "reports", "traces"]
+}

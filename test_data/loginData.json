@@ -1,0 +1,32 @@
+{
+  "validUser": {
+    "name": "Automation Tester",
+    "email": "test_dev_user@example.com",
+    "password": "Password123!"
+  },
+  "invalidUser": {
+    "email": "invalid_user_9999@testnonexistent.com",
+    "password": "WrongPassword!@#"
+  },
+  "existingUser": {
+    "name": "Existing User",
+    "email": "existing_account@example.com"
+  },
+  "loginCombinations": [
+    {
+      "email": "invalid_email_format@domain",
+      "password": "Password123!",
+      "expectedError": "Your email or password is incorrect!"
+    },
+    {
+      "email": "nonexistent_email_123456@gmail.com",
+      "password": "SomeRandomPassword123",
+      "expectedError": "Your email or password is incorrect!"
+    },
+    {
+      "email": "test_dev_user@example.com",
+      "password": "IncorrectPassword999",
+      "expectedError": "Your email or password is incorrect!"
+    }
+  ]
+}

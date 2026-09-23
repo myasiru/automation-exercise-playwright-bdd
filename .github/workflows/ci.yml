@@ -1,0 +1,126 @@
+name: Playwright BDD Test Automation CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+    inputs:
+      test_tag:
+        description: 'Cucumber tag to execute (e.g. @smoke, @regression, @home, @login, @products)'
+        required: true
+        default: '@smoke'
+
+jobs:
+  smoke-tests:
+    name: 🧪 Smoke Test Execution
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Install Playwright Browsers & System Dependencies
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Smoke Tests (@smoke)
+        run: npm run test:smoke
+        env:
+          ENV: DEV
+          HEADLESS: "true"
+          BROWSER: chromium
+          RETRY: "2"
+
+      - name: Generate HTML Test Report
+        if: always()
+        run: npm run report
+
+      - name: Upload Test Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-test-reports
+          path: reports/
+          retention-days: 14
+
+      - name: Upload Playwright Traces
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-playwright-traces
+          path: traces/
+          retention-days: 14
+
+      - name: Upload Failure Screenshots
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-failure-screenshots
+          path: screenshots/
+          retention-days: 14
+
+  regression-tests:
+    name: 📦 Full Regression Test Suite
+    needs: smoke-tests
+    if: success() || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Install Playwright Browsers & System Dependencies
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Regression Tests (@regression)
+        run: npm run test:regression
+        env:
+          ENV: DEV
+          HEADLESS: "true"
+          BROWSER: chromium
+          RETRY: "2"
+
+      - name: Generate HTML Test Report
+        if: always()
+        run: npm run report
+
+      - name: Upload Test Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: regression-test-reports
+          path: reports/
+          retention-days: 14
+
+      - name: Upload Playwright Traces
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: regression-playwright-traces
+          path: traces/
+          retention-days: 14
+
+      - name: Upload Failure Screenshots
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: regression-failure-screenshots
+          path: screenshots/
+          retention-days: 14

@@ -1,0 +1,39 @@
+{
+  "name": "automation-exercise-playwright-bdd",
+  "version": "1.0.0",
+  "description": "Enterprise Web UI Test Automation Framework using Playwright with TypeScript and Cucumber BDD for AutomationExercise",
+  "main": "index.js",
+  "scripts": {
+    "test": "cucumber-js",
+    "test:smoke": "cucumber-js --tags \"@smoke\"",
+    "test:regression": "cucumber-js --tags \"@regression\"",
+    "test:home": "cucumber-js --tags \"@home\"",
+    "test:login": "cucumber-js --tags \"@login\"",
+    "test:products": "cucumber-js --tags \"@products\"",
+    "report": "node reports/generateReport.js",
+    "open:trace": "npx playwright show-trace"
+  },
+  "keywords": [
+    "playwright",
+    "typescript",
+    "cucumber",
+    "bdd",
+    "automation",
+    "testing",
+    "pom"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@cucumber/cucumber": "^10.9.0",
+    "@playwright/test": "^1.63.0",
+    "dotenv": "^16.4.5",
+    "playwright": "^1.47.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.9",
+    "cucumber-html-reporter": "^5.5.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.5.4"
+  }
+}

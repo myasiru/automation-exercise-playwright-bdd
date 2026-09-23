@@ -1,0 +1,10 @@
+node_modules/
+reports/
+traces/
+screenshots/
+dist/
+.DS_Store
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
