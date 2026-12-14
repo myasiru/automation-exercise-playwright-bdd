@@ -1,4 +1,5 @@
 # Enterprise Playwright + TypeScript + Cucumber BDD Test Automation Framework
+[![Playwright BDD Test Automation CI](https://github.com/myasiru/automation-exercise-playwright-bdd/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/myasiru/automation-exercise-playwright-bdd/actions/workflows/ci.yml)
 
 A production-ready, enterprise-grade Web UI Test Automation Framework built with **Playwright**, **TypeScript**, and **Cucumber BDD** (`@cucumber/cucumber`), designed for [AutomationExercise](https://automationexercise.com/).
 
